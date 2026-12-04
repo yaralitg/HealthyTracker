@@ -1,61 +1,146 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#E0F7FA"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp">
 
+        <!-- Encabezado de bienvenida -->
         <TextView
             android:id="@+id/txtSaludo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:letterSpacing="-0.01"
             android:text="Hola"
-            android:textSize="22sp"
+            android:textColor="#004D40"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
-        <ImageView
-            android:id="@+id/imgAnimo"
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:layout_gravity="center"
-            android:layout_marginTop="12dp"
-            android:contentDescription="Estado de ánimo según tu progreso" />
-
         <TextView
-            android:id="@+id/txtProgreso"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:text="Progreso del día: 0%"
-            android:textSize="16sp" />
+            android:layout_marginTop="2dp"
+            android:text="Resumen de tu bienestar hoy"
+            android:textColor="#00695C"
+            android:textSize="14sp" />
 
-        <ProgressBar
-            android:id="@+id/barraProgreso"
-            style="?android:attr/progressBarStyleHorizontal"
+        <!-- Tarjeta principal: Estado de ánimo y progreso -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:max="100" />
+            android:layout_marginTop="18dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="4dp"
+            app:strokeColor="#B2EBF2"
+            app:strokeWidth="1dp">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <!-- Halo circular sutil detrás de la carita -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="164dp"
+                    android:layout_height="164dp"
+                    app:cardBackgroundColor="#F0FDFE"
+                    app:cardCornerRadius="82dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#B2EBF2"
+                    app:strokeWidth="1.5dp">
+
+                    <ImageView
+                        android:id="@+id/imgAnimo"
+                        android:layout_width="136dp"
+                        android:layout_height="136dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Estado de ánimo según tu progreso"
+                        android:scaleType="fitCenter" />
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/txtProgreso"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Progreso del día: 0%"
+                    android:textColor="#004D40"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/barraProgreso"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:max="100"
+                    app:indicatorColor="#00838F"
+                    app:trackColor="#E0F7FA"
+                    app:trackCornerRadius="8dp"
+                    app:trackThickness="14dp" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Tarjeta secundaria: Contador de pasos -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="2dp"
+            app:strokeColor="#80DEEA"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="16dp">
+
+                <TextView
+                    android:id="@+id/txtPasos"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pasos de hoy: 0"
+                    android:textColor="#006064"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Título de sección para hábitos -->
         <TextView
-            android:id="@+id/txtPasos"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:gravity="center"
-            android:text="Pasos de hoy: 0"
-            android:textSize="18sp" />
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="10dp"
+            android:text="Tus hábitos diarios"
+            android:textColor="#004D40"
+            android:textSize="19sp"
+            android:textStyle="bold" />
 
+        <!-- Contenedor dinámico de hábitos -->
         <LinearLayout
             android:id="@+id/contenedor"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
             android:orientation="vertical" />
+
     </LinearLayout>
 </ScrollView>
