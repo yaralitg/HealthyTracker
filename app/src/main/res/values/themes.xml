@@ -1,7 +1,8 @@
 <resources>
     <style name="Theme.HealthyTracker" parent="Theme.MaterialComponents.Light.DarkActionBar">
-        <item name="colorPrimary">#2E7D32</item>
-        <item name="colorPrimaryDark">#1B5E20</item>
-        <item name="colorSecondary">#43A047</item>
+        <item name="colorPrimary">#00838F</item>
+        <item name="colorPrimaryDark">#005662</item>
+        <item name="colorSecondary">#00ACC1</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
     </style>
 </resources>
